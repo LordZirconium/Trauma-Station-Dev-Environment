@@ -1,0 +1,22 @@
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseGrenade
+  id: GrenadeXenoborgTeargas
+  name: xenoborg tear gas shell
+  description: Contrary to popular belief, it's not only a tear gas shell, but is also filled with flammable xenoborg oil, "GUR CNIR BT LURE UNFZR" is engraved on it's side.
+  components:
+  - type: CartridgeAmmo
+    proto: BulletXenoborgGrenadeTeargas
+  - type: Sprite
+    sprite: _Trauma/Objects/Weapons/Guns/Ammunition/Explosives/explosives.rsi
+    layers:
+    - state: xenoborg
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Appearance
+  - type: SpentAmmoVisuals
+    state: xenoborg
+  - type: Tag
+    tags:
+    - Grenade
+    - NonLethalGrenade

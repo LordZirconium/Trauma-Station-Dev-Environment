@@ -1,0 +1,121 @@
+﻿- type: entity
+  parent: [ BaseXenoborgChassis, BaseXenoborgTransponder ]
+  id: XenoborgVanguard
+  name: vanguard xenoborg
+  suffix: with brain
+  description: A man-machine hybrid that aims to replicate itself. They love extracting brains to insert into fresh Xenoborg chassis to grow their army. This type is equipped with little to no ranged weapons, however it's a menace in melee combat due to it's ability to ram it's opponents and thick armor plating.
+  components:
+  - type: BorgTransponder
+    name: vanguard xenoborg
+    sprite:
+      sprite: _Trauma/Mobs/Silicon/chassis.rsi
+      state: xenoborg_vanguard
+  - type: Sprite
+    sprite: _Trauma/Mobs/Silicon/chassis.rsi
+    layers:
+    - state: xenoborg_vanguard
+    - state: xenoborg_vanguard_e
+      map: ["enum.BorgVisualLayers.Light"]
+      shader: unshaded
+      visible: false
+    - state: xenoborg_vanguard_l
+      shader: unshaded
+      map: ["light"]
+      visible: false
+  - type: BorgChassis
+    maxModules: 5
+    hasMindState: xenoborg_vanguard_e
+    noMindState: xenoborg_vanguard_e_r
+    moduleWhitelist:
+      tags:
+      - XenoborgModuleGeneric
+      - XenoborgModuleVanguard
+  - type: MovementSpeedModifier
+    baseWalkSpeed : 1.5
+    baseSprintSpeed : 3
+  - type: MovementAlwaysTouching
+  - type: FlashImmunity
+    showInExamine: false
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      400: Critical
+      700: Dead
+    stateAlertDict:
+      Alive: BorgHealth
+      Critical: BorgCrit
+      Dead: BorgDead
+    showOverlays: false
+    allowRevives: true
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 190
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Machines/warning_buzzer_xenoborg.ogg
+          params:
+            volume: 5
+    - trigger:
+        !type:DamageTrigger
+        damage: 750
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          PinpointerMothershipPiece: # drop a piece of core pinpointer upon being destructed (4 pieces to make a core pinpointer)
+            min: 1
+            max: 1
+      - !type:EmptyContainersBehaviour
+        containers:
+        - borg_brain
+        - borg_module
+        - cell_slot
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: ContainerFill
+    containers:
+      borg_brain:
+      - MMIFilled
+      borg_module:
+      - XenoborgModuleBasic
+      - XenoborgModuleTool
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellHigh
+  - type: ModifyKnowledgeGrant
+    skills:
+      FabricationKnowledge: 20
+      DoorsKnowledge: 20
+      AirlocksKnowledge: 20
+      FurnitureKnowledge: 20
+      InfrastructureKnowledge: 20
+      ElectronicsKnowledge: 20
+      WallsKnowledge: 20
+      WindowsKnowledge: 20
+      ShootingKnowledge: 51
+      WeaponsKnowledge: 51
+
+- type: entity
+  parent: XenoborgVanguard
+  id: XenoborgVanguardPrinted
+  suffix: no brain
+  components:
+  - type: ContainerFill
+    containers:
+      borg_brain:
+      - MMI
+      borg_module:
+      - XenoborgModuleBasic
+      - XenoborgModuleTool
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellHighPrinted

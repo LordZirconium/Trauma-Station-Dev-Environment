@@ -122,3 +122,23 @@
   - type: EmpResistance
     strengthMultiplier: 0.5
     durationMultiplier: 0.5
+
+- type: entity
+  parent: [BaseXenoborgContraband, BaseWeaponBatterySmall]
+  id: WeaponLaserPistolXenoborg
+  name: xenoborg laser pistol
+  components:
+  - type: BatteryAmmoProvider
+    proto: XenoborgPistolLaser
+    fireCost: 100
+  - type: BatterySelfRecharger
+    autoRechargeRate: 20
+  - type: Sprite
+    sprite: _Trauma/Objects/Weapons/Guns/Battery/xenoborg_laser_pistol.rsi
+    state: icon
+  - type: Gun
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
+  - type: Tag
+    tags:
+    - LaserWeapon

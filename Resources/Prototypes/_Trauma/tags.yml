@@ -409,3 +409,8 @@
 
 - type: Tag
   id: WoodenSword
+
+## X ##
+
+- type: Tag
+  id: XenoborgModuleVanguard # Xenoborg module type, used to distinguish only vanguard compatible modules.

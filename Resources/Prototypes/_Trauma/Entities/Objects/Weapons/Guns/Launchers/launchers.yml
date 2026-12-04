@@ -1,0 +1,28 @@
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: [BaseXenoborgContraband, BaseWeaponLauncher]
+  id: WeaponGrenadeLauncherXenoborg
+  name: xenoborg grenade launcher
+  description: Strange weapon of alien cyborgs, it is advised to hold your breath and cry while getting shot by this.
+  components:
+  - type: Sprite
+    sprite: _Trauma/Objects/Weapons/Guns/Launchers/xenoborg_grenade_launcher.rsi
+    layers:
+    - state: launcher
+  - type: BallisticAmmoSelfRefiller
+    autoRefillRate: 30s
+  - type: Gun
+    fireRate: 0.67
+    minAngle: 1
+    maxAngle: 2
+  - type: GunWieldBonus
+    minAngle: -1
+    maxAngle: -2
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - Grenade
+    capacity: 1
+    proto: GrenadeXenoborgTeargas
+  - type: AmmoCounter

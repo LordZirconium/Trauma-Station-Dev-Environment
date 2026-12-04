@@ -211,6 +211,118 @@
   - type: BorgModuleIcon
     icon: { sprite: _Trauma/Interface/Actions/actions_borg.rsi, state: omnimed-surgery-module }
 
+# Xenoborgs below
+
+- type: entity
+  parent: BaseBorgModule
+  id: BaseXenoborgModuleVanguard
+  abstract: true
+  components:
+  - type: BorgModule
+    borgFitTypes:
+    - xenoborg-type-vanguard
+  - type: Sprite
+    sprite: _Trauma/Objects/Specific/Robotics/borgmodule.rsi
+  - type: Tag
+    tags:
+    - XenoborgModuleVanguard
+  - type: Item
+    sprite: Objects/Specific/Robotics/borgmodule.rsi
+    inhandVisuals:
+      left:
+      - state: base-icon-inhand-left
+        color: "#6E9EE0"
+      - state: base-module-inhand-left
+        color: "#337dd6"
+      - state: base-part-inhand-left
+      - state: base-stripes-inhand-left
+        color: "#933EA8"
+      right:
+      - state: base-icon-inhand-right
+        color: "#6E9EE0"
+      - state: base-module-inhand-right
+        color: "#337dd6"
+      - state: base-part-inhand-right
+      - state: base-stripes-inhand-right
+        color: "#933EA8"
+
+- type: entity
+  parent: [ BaseXenoborgModuleVanguard, BaseProviderBorgModule, BaseXenoborgContraband ]
+  id: XenoborgModuleGrenadeLauncher
+  name: grenade launcher xenoborg module
+  description: Module equipped with the xenoborg grenade launcher.
+  components:
+  - type: Sprite
+    layers:
+    - state: xenoborg_vanguard
+    - state: icon-xenoborg-grenade-launcher
+  - type: BorgModuleWhitelist
+    moduleBlacklist:
+      tags:
+      - XenoborgModuleSecondaryWeapon
+  - type: ItemBorgModule
+    hands:
+    - item: WeaponGrenadeLauncherXenoborg
+  - type: BorgModuleIcon
+    icon: { sprite: _Trauma/Interface/Actions/actions_borg.rsi, state: xenoborg-grenade-launcher-module }
+  - type: Tag
+    tags:
+    - XenoborgModuleVanguard
+    - XenoborgModuleSecondaryWeapon
+
+- type: entity
+  parent: [ BaseXenoborgModuleVanguard, BaseProviderBorgModule, BaseXenoborgContraband ]
+  id: XenoborgModuleEnergyShield
+  name: energy shield xenoborg module
+  description: Module with an energy shield.
+  components:
+  - type: Sprite
+    layers:
+    - state: xenoborg_vanguard
+    - state: icon-xenoborg-energy-shield
+  - type: ItemBorgModule
+    hands:
+    - item: EnergyShield
+    - item: XenoborgRestrainer
+  - type: BorgModuleIcon
+    icon: { sprite: _Trauma/Interface/Actions/actions_borg.rsi, state: xenoborg-energy-shield-module }
+  - type: Tag
+    tags:
+    - XenoborgModuleVanguard
+
+- type: entity
+  id: XenoborgModuleIncendiaryCleaning
+  parent: [ BaseXenoborgModuleVanguard, BaseProviderBorgModule, BaseXenoborgContraband ]
+  name: incendiary cleaning cyborg module
+  description: Cleaning module, but incendiary!
+  components:
+  - type: Sprite
+    layers:
+    - state: xenoborg_vanguard
+    - state: icon-xenoborg-incendiary-cleaning
+  - type: BorgModuleWhitelist
+    moduleBlacklist:
+      tags:
+      - XenoborgModulePrimaryWeapon
+  - type: ItemBorgModule
+    hands:
+    - item: IncendiaryMopItem
+    - item: LargeBeaker
+      hand:
+        emptyLabel: borg-slot-beakers-empty
+        emptyRepresentative: LargeBeaker
+        whitelist:
+          components:
+          - FitsInDispenser
+    - item: BorgMegaSprayBottle
+    - item: HoloprojectorBorg
+  - type: BorgModuleIcon
+    icon: { sprite: _Trauma/Interface/Actions/actions_borg.rsi, state: xenoborg-incendiary-cleaning-module }
+  - type: Tag
+    tags:
+    - XenoborgModuleVanguard
+    - XenoborgModulePrimaryWeapon
+
 - type: entity
   parent: BaseItem
   id: BorgModuleAnyCablePlaceholder

@@ -201,3 +201,34 @@
         visualType: MediumCaution
         probability: 0.2
         type: Local
+
+- type: reagent
+  parent: BasePyrotechnic
+  id: Xorgiston
+  name: reagent-name-xorgiston
+  desc: reagent-desc-xorgiston
+  physicalDesc: reagent-physical-desc-burning
+  evaporationSpeed: 2
+  contrabandSeverity: Major
+  flavor: bitter
+  color: "#933EA8"
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Heat: 5
+            Poison: 0.5
+      - !type:Flammable
+        multiplier: 0.3
+      - !type:AdjustTemperature
+        amount: 3000
+      - !type:Ignite
+  reactiveEffects:
+    Flammable:
+      methods: [ Touch ]
+      effects:
+      - !type:Flammable
+        multiplier: 0.2
+      - !type:Ignite

@@ -8,7 +8,19 @@
     },
     "states": [
         {
-          "name": "icon-omnimed-surgery"
+            "name": "icon-omnimed-surgery"
+        },
+        {
+            "name": "xenoborg_vanguard"
+        },
+        {
+            "name": "icon-xenoborg-grenade-launcher"
+        },
+        {
+            "name": "icon-xenoborg-incendiary-cleaning"
+        },
+        {
+            "name": "icon-xenoborg-energy-shield"
         },
         {
           "name": "icon-xenoborg-saw"

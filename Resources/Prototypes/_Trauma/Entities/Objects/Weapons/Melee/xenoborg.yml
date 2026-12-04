@@ -18,3 +18,68 @@
   - type: EnergySword
     colorOptions:
     - "#2288ff" # can only be blue
+
+- type: entity
+  parent: [ MopItem, BaseXenoborgContraband ]
+  id: IncendiaryMopItem
+  name: incendiary mop
+  description: A modification of the advanced mop, capable of both cleaning extremely efficiently and setting things ablaze, self refilling too.
+  components:
+  - type: Sprite
+    sprite: _Trauma/Objects/Weapons/Melee/incendiarymop.rsi
+    layers:
+    - state: icon
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 15
+  - type: SolutionContainerVisuals
+    maxFillLevels: 2
+  - type: Absorbent
+    pickupAmount: 200
+    useAbsorberSolution: false
+  - type: UseDelay
+    delay: 0.25
+  - type: SolutionRegeneration
+    generated:
+      reagents:
+      - ReagentId: Xorgiston
+        Quantity: 30
+  - type: SolutionPurge
+    preserve:
+    - Xorgiston
+    quantity: 30
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 200
+      Glass: 50
+  - type: FloorCleaner
+    radius: 2
+  - type: Tag
+    tags:
+    - Mop
+    - MopAdv
+
+- type: entity
+  parent: [ BaseItem, BaseXenoborgContraband ]
+  id: XenoborgRestrainer
+  name: universal xenoborg restrainer
+  description: Weird looking alien tool, presumably used to quickly restrain downed humanoids, but you wonder how efficent it would be as a utensil.
+  components:
+  - type: WeaponClass
+    class: NonLethal
+  - type: Sprite
+    sprite: _Trauma/Objects/Weapons/Melee/xenoborg_restrainer.rsi
+    state: icon
+  - type: MeleeWeapon
+    animationRotation: -180
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Blunt: 0
+    soundHit:
+      path: /Audio/Items/Handcuffs/ziptie_start.ogg
+  - type: CuffsOnHit
+    proto: Zipties
+  - type: StaminaDamageOnHit
+    damage: 5

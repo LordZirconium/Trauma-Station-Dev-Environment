@@ -1,41 +1,50 @@
 {
-  "version": 1,
-  "license": "CC-BY-SA-3.0",
-  "copyright": "moxie_is_moxie, omnimed-surgery-module made by ghostlydragon8 (github), xenoborg-saw-module by LordZirconium (github)",
-  "size": {
-    "x": 32,
-    "y": 32
-  },
-  "states": [
-    {
-      "name": "china_lake"
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "moxie_is_moxie, omnimed-surgery-module made by ghostlydragon8 (github), xenoborg-saw-module by LordZirconium (github)",
+    "size": {
+        "x": 32,
+        "y": 32
     },
-    {
-      "name": "defib"
-    },
-    {
-      "name": "access_config"
-    },
-    {
-      "name": "jammer"
-    },
-    {
-      "name": "hypo"
-    },
-    {
-      "name": "surgery"
-    },
-    {
-      "name": "projector"
-    },
-    {
-      "name": "dart"
-    },
-    {
-      "name": "omnimed-surgery-module"
-    },
-    {
-      "name":"xenoborg-saw-module"
-    }
-  ]
+    "states": [
+        {
+            "name": "china_lake"
+        },
+        {
+            "name": "defib"
+        },
+        {
+            "name": "access_config"
+        },
+        {
+            "name": "jammer"
+        },
+        {
+            "name": "hypo"
+        },
+        {
+            "name": "surgery"
+        },
+        {
+            "name": "projector"
+        },
+        {
+            "name": "dart"
+        },
+        {
+            "name": "omnimed-surgery-module"
+        },
+        {
+            "name":"xenoborg-saw-module"
+        },
+        {
+            "name": "xenoborg-grenade-launcher-module"
+        },
+        {
+            "name": "xenoborg-incendiary-cleaning-module"
+        },
+        {
+            "name": "xenoborg-energy-shield-module"
+        }
+    ]
 }

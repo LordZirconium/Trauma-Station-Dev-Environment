@@ -33,3 +33,33 @@
     sprite: _Trauma/Objects/Weapons/Guns/Projectiles/bubble.rsi
     layers:
     - state: bubble
+
+- type: entity
+  parent: BaseBulletTrigger
+  id: BulletXenoborgGrenadeTeargas
+  name: xenoborg tear gas grenade
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+    - state: grenade
+  - type: SmokeOnTrigger
+    duration: 20
+    smokePrototype: Smoke
+    solution:
+      reagents:
+      - ReagentId: TearGas
+        Quantity: 20
+      - ReagentId: XenoborgOil
+        Quantity: 20
+    spreadAmount: 30
+  - type: AutoStartTimer
+  - type: TimerTrigger
+    examinable: false
+    delay: 5
+  - type: DeleteOnTrigger
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 1
